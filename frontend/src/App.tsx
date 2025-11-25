@@ -1,9 +1,42 @@
-import React from 'react'
-import { Button } from "@/components/ui/button"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+
+import PublicLayout from "@/layouts/public-layout"
+
+import HomePage from "@/routes/HomePage"
+
+import AuthenticationLayout from "@/layouts/auth-layout"
+import {SignInPage } from "@/routes/sign-in"
+import {SignUpPage} from "@/routes/sign-up"
+import ProtectRoutes from "./layouts/protcted-routes"
+import MainLayout from "./layouts/main-layout copy"
+ 
 function App() {
+  console.log("App component rendered")
   return (
-    <div className='text-red-500'>
-    </div>
+
+     
+    <Router>
+      <Routes>
+        {/* public route*/}
+        <Route element={<PublicLayout />}>
+          <Route index element={<HomePage />} />
+
+
+        </Route>
+
+        {/*authentication*/}
+         <Route element={<AuthenticationLayout />}>
+          <Route  path="/signin/*"element={<SignInPage />} />
+          <Route  path="/signup/*"element={<SignUpPage />} />
+
+
+        </Route>
+        {/* protected route*/}
+          
+    <Route element={<ProtectRoutes><MainLayout/></ProtectRoutes>}></Route>
+
+       </Routes>
+    </Router>
   )
 }
 
